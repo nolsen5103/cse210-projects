@@ -1,8 +1,4 @@
 using System;
-
-/// <summary>
-/// Stores the information and behavior shared by all mindfulness activities.
-/// </summary>
 class Activity
 {
     private string _name;
