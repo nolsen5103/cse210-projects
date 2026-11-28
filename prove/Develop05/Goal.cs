@@ -13,14 +13,28 @@ public abstract class Goal
         _points = points;
     }
 
-    public string Name => _name;
-    public string Description => _description;
-    public int Points => _points;
+    public string GetName()
+    {
+        return _name;
+    }
+
+    public string GetDescription()
+    {
+        return _description;
+    }
+
+    public int GetPoints()
+    {
+        return _points;
+    }
 
     public abstract int RecordEvent();
     public abstract bool IsComplete();
     public abstract string GetDetailsString();
     public abstract string GetStringRepresentation();
 
-    protected static string Clean(string value) => value.Replace("|", "/");
+    protected static string Clean(string value)
+    {
+        return value.Replace("|", "/");
+    }
 }

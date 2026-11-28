@@ -2,9 +2,6 @@ namespace Develop05;
 
 public static class Program
 {
-    // Creativity beyond the core requirements: the program validates user input,
-    // prevents duplicate completion points for simple/checklist goals, and safely
-    // ignores malformed saved goal records instead of crashing.
     private static readonly List<Goal> Goals = new();
     private static int _score;
 
@@ -51,13 +48,19 @@ public static class Program
         string description = ReadRequired("What is a short description? ");
         int points = ReadPositiveInt("What is the amount of points associated with this goal? ");
 
-        Goal? goal = type switch
+        Goal? goal = null;
+        switch (type)
         {
-            "1" => new SimpleGoal(name, description, points),
-            "2" => new EternalGoal(name, description, points),
-            "3" => CreateChecklistGoal(name, description, points),
-            _ => null
-        };
+            case "1":
+                goal = new SimpleGoal(name, description, points);
+                break;
+            case "2":
+                goal = new EternalGoal(name, description, points);
+                break;
+            case "3":
+                goal = CreateChecklistGoal(name, description, points);
+                break;
+        }
 
         if (goal is null)
         {
@@ -123,7 +126,10 @@ public static class Program
         string filename = Console.ReadLine() ?? "goals.txt";
 
         List<string> lines = new() { _score.ToString() };
-        lines.AddRange(Goals.Select(goal => goal.GetStringRepresentation()));
+        foreach (Goal goal in Goals)
+        {
+            lines.Add(goal.GetStringRepresentation());
+        }
         File.WriteAllLines(filename, lines);
         Pause("Goals saved.");
     }
@@ -164,14 +170,18 @@ public static class Program
         string[] parts = line.Split('|');
         try
         {
-            return parts[0] switch
+            switch (parts[0])
             {
-                "Simple" => new SimpleGoal(parts[1], parts[2], int.Parse(parts[3]), bool.Parse(parts[4])),
-                "Eternal" => new EternalGoal(parts[1], parts[2], int.Parse(parts[3])),
-                "Checklist" => new ChecklistGoal(parts[1], parts[2], int.Parse(parts[3]),
-                    int.Parse(parts[4]), int.Parse(parts[5]), int.Parse(parts[6])),
-                _ => null
-            };
+                case "Simple":
+                    return new SimpleGoal(parts[1], parts[2], int.Parse(parts[3]), bool.Parse(parts[4]));
+                case "Eternal":
+                    return new EternalGoal(parts[1], parts[2], int.Parse(parts[3]));
+                case "Checklist":
+                    return new ChecklistGoal(parts[1], parts[2], int.Parse(parts[3]),
+                        int.Parse(parts[4]), int.Parse(parts[5]), int.Parse(parts[6]));
+                default:
+                    return null;
+            }
         }
         catch (IndexOutOfRangeException)
         {

@@ -28,15 +28,28 @@ public class ChecklistGoal : Goal
         }
 
         _amountCompleted++;
-        return _amountCompleted == _target ? Points + _bonus : Points;
+        if (_amountCompleted == _target)
+        {
+            return GetPoints() + _bonus;
+        }
+
+        return GetPoints();
     }
 
-    public override bool IsComplete() => _amountCompleted >= _target;
+    public override bool IsComplete()
+    {
+        return _amountCompleted >= _target;
+    }
 
-    public override string GetDetailsString() =>
-        $"{(IsComplete() ? "[X]" : "[ ]")} {Name} ({Description}) -- " +
-        $"Completed {_amountCompleted}/{_target} times";
+    public override string GetDetailsString()
+    {
+        string status = IsComplete() ? "[X]" : "[ ]";
+        return $"{status} {GetName()} ({GetDescription()}) -- " +
+            $"Completed {_amountCompleted}/{_target} times";
+    }
 
-    public override string GetStringRepresentation() =>
-        $"Checklist|{Clean(Name)}|{Clean(Description)}|{Points}|{_target}|{_bonus}|{_amountCompleted}";
+    public override string GetStringRepresentation()
+    {
+        return $"Checklist|{Clean(GetName())}|{Clean(GetDescription())}|{GetPoints()}|{_target}|{_bonus}|{_amountCompleted}";
+    }
 }

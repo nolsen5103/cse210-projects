@@ -7,13 +7,23 @@ public class EternalGoal : Goal
     {
     }
 
-    public override int RecordEvent() => Points;
+    public override int RecordEvent()
+    {
+        return GetPoints();
+    }
 
-    public override bool IsComplete() => false;
+    public override bool IsComplete()
+    {
+        return false;
+    }
 
-    public override string GetDetailsString() =>
-        $"[ ] {Name} ({Description})";
+    public override string GetDetailsString()
+    {
+        return $"[ ] {GetName()} ({GetDescription()})";
+    }
 
-    public override string GetStringRepresentation() =>
-        $"Eternal|{Clean(Name)}|{Clean(Description)}|{Points}";
+    public override string GetStringRepresentation()
+    {
+        return $"Eternal|{Clean(GetName())}|{Clean(GetDescription())}|{GetPoints()}";
+    }
 }

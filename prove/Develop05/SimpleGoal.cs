@@ -18,14 +18,22 @@ public class SimpleGoal : Goal
         }
 
         _isComplete = true;
-        return Points;
+        return GetPoints();
     }
 
-    public override bool IsComplete() => _isComplete;
+    public override bool IsComplete()
+    {
+        return _isComplete;
+    }
 
-    public override string GetDetailsString() =>
-        $"{(IsComplete() ? "[X]" : "[ ]")} {Name} ({Description})";
+    public override string GetDetailsString()
+    {
+        string status = IsComplete() ? "[X]" : "[ ]";
+        return $"{status} {GetName()} ({GetDescription()})";
+    }
 
-    public override string GetStringRepresentation() =>
-        $"Simple|{Clean(Name)}|{Clean(Description)}|{Points}|{_isComplete}";
+    public override string GetStringRepresentation()
+    {
+        return $"Simple|{Clean(GetName())}|{Clean(GetDescription())}|{GetPoints()}|{_isComplete}";
+    }
 }
