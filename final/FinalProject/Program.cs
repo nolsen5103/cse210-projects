@@ -1,9 +1,10 @@
-using System;
+namespace DungeonAdventure;
 
-class Program
+public class Program
 {
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
-        Console.WriteLine("Hello FinalProject World!");
+        Game game = new Game();
+        game.Start();
     }
 }
